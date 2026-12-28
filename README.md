@@ -15,7 +15,7 @@ It is a static site with no build step. Open `index.html` in a browser, or host 
 
 Near the end of `index.html`, look for `Edit here`:
 
-- `MENU_PDF`: paste the link to the PDF menu. Until then, the "Full menu (PDF)" button scrolls to Local favorites
+- `MENU_PDF`: paste the link to the PDF menu. Until then, the "Full menu (PDF)" button and the "Menu" links in the nav and footer scroll to Local favorites
 - `DISHES`: the Local favorites cards
 - `GUESTS`: names, years and photos for the guest strip
 
