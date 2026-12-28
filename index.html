@@ -84,7 +84,10 @@ header nav{display:flex;gap:var(--sp-4)}header a{font:var(--strong);text-decorat
 .ph img,.ph .man,.ph .man svg{width:100%;height:100%;object-fit:cover}.ph img{pointer-events:none}.man .f{fill:var(--yel)!important}
 .over,.over svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .wall h3{color:var(--yel);margin:var(--sp-4) 0 var(--sp-1)}
-@media(prefers-reduced-motion:reduce){.wall{overflow-x:auto}}
+/* phones, and anyone with reduced motion: a plain row to swipe, no drift */
+@media(max-width:620px),(prefers-reduced-motion:reduce){#pp,.wall li[aria-hidden]{display:none}
+.wall{overflow:auto hidden;touch-action:auto;cursor:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge);scrollbar-width:none}.wall::-webkit-scrollbar{display:none}
+.wall ul{padding-inline:var(--edge)}.wall li{scroll-snap-align:start}.wall li:nth-last-child(1 of :not([aria-hidden])){margin-right:0}}
 
 /* the newspaper: same grid, type and spacing; only the colours change */
 #press{--ink:#7c1518;--red:var(--ink);--brick:#560d10;background:url(photos/paper.webp) 0 0/900px #eae8e2;color:var(--ink)}
@@ -179,22 +182,21 @@ $('dl').innerHTML=DISHES.map(d=>`<li class="c4">${$('sk-'+d.art).innerHTML.repla
 /* Guest strip: drifts by itself; drag, swipe or arrow keys move it; hover, focus or Pause hold it */
 const card=(g,i)=>`<li><figure><div class="ph">${g.photo?`<img src="${g.photo}" width="800" height="1000" loading="lazy" decoding="async" alt="${g.alt||g.name}">`:`<div class="man" aria-hidden="true">${$('sk-man-'+i%6).innerHTML}</div>`}<div class="over" aria-hidden="true">${$('sk-over-'+i%6).innerHTML}</div></div><figcaption><h3>${g.name}</h3>${g.when}</figcaption></figure></li>`;
 const one=GUESTS.map(card).join(''),tr=$('track'),wall=$('wall');tr.innerHTML=one;
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)$('pp').hidden=true;
-else{
+{
  tr.insertAdjacentHTML('beforeend',(one+one).replaceAll('<li>','<li aria-hidden="true">'));
- const N=GUESTS.length,SPEED=38;let W=1,an,held=false,over=false,drag=null;
- const set=()=>{const f=an?an.currentTime/(W/SPEED*1e3)%1:0;an?.cancel();W=tr.children[N].offsetLeft-tr.children[0].offsetLeft;
+ const N=GUESTS.length,SPEED=38;const still=matchMedia('(max-width:620px),(prefers-reduced-motion:reduce)');let W=1,an,held=false,over=false,drag=null;
+ const set=()=>{const f=an?an.currentTime/(W/SPEED*1e3)%1:0;an?.cancel();an=null;if(still.matches)return;wall.scrollLeft=0;W=tr.children[N].offsetLeft-tr.children[0].offsetLeft;
   an=tr.animate([{transform:'translateX(0)'},{transform:`translateX(${-W}px)`}],{duration:W/SPEED*1e3,iterations:Infinity});an.currentTime=f*W/SPEED*1e3;go()};
- const go=()=>held||over||drag!==null?an.pause():an.play();
+ const go=()=>an&&(held||over||drag!==null?an.pause():an.play());
  const by=px=>{const d=W/SPEED*1e3;an.currentTime=((+an.currentTime+px/SPEED*1e3)%d+d)%d};
  $('pp').onclick=e=>{held=!held;e.target.textContent=held?'Play':'Pause';e.target.setAttribute('aria-label',(held?'Play':'Pause')+' guest photos');go()};
  wall.onpointerenter=e=>{if(e.pointerType==='mouse'){over=true;go()}};wall.onpointerleave=e=>{if(e.pointerType==='mouse'){over=false;go()}};
  wall.onfocus=()=>{if(wall.matches(':focus-visible')){over=true;go()}};wall.onblur=()=>{over=false;go()};
- wall.onpointerdown=e=>{drag=e.clientX;wall.setPointerCapture(e.pointerId);go()};
+ wall.onpointerdown=e=>{if(!an)return;drag=e.clientX;wall.setPointerCapture(e.pointerId);go()};
  wall.onpointermove=e=>{if(drag!==null){by(drag-e.clientX);drag=e.clientX}};
  wall.onpointerup=wall.onpointercancel=()=>{drag=null;go()};
- wall.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();by(d*W/N)}};
- new ResizeObserver(set).observe(wall);
+ wall.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&an){e.preventDefault();by(d*W/N)}};
+ new ResizeObserver(set).observe(wall);still.addEventListener('change',set);
 }
 if(MENU_PDF){const a=$('pdf');a.href=MENU_PDF;a.target='_blank';a.rel='noopener';a.insertAdjacentHTML('beforeend','<svg class="ext" aria-hidden="true"><use href="#ext"/></svg><span class="vh"> (opens in a new tab)</span>')}else $('pdf').onclick=e=>{e.preventDefault();$('pm').textContent='The PDF link still needs to be added.'};
 }</script></body></html>
