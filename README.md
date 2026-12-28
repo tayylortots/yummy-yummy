@@ -17,7 +17,7 @@ Near the end of `index.html`, look for `Edit here`:
 
 - `MENU_PDF`: paste the link to the PDF menu
 - `DISHES`: the Local favorites cards
-- `GUESTS`: names, captions and photos for the guest strip
+- `GUESTS`: names, years and photos for the guest strip
 
 Colors, type sizes, spacing, grid and line weights are set as variables at the top of the `<style>` block.
 

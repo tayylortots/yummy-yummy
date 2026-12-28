@@ -167,7 +167,7 @@ const DISHES=[
 ];
 // photo: 'photos/guest-1.jpg' (portrait, about 800 x 1000, face near the middle)
 // alt: describe the photo, e.g. 'Jane Doe holding a bowl of phở at the counter'
-const GUESTS=Array.from({length:6},()=>({name:'Guest name',when:'Year and what they ordered',photo:'',alt:''}));
+const GUESTS=Array.from({length:6},()=>({name:'Guest name',when:'Year',photo:'',alt:''}));
 /* ---- Page code ---- */
 {const b=document.getElementById('nb'),n=document.getElementById('nav'),set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
 b.onclick=()=>set(!n.classList.contains('open'));n.onclick=e=>{if(e.target.closest('a'))set(false)};
