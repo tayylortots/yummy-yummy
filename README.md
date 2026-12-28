@@ -8,6 +8,7 @@ It is a static site with no build step. Open `index.html` in a browser, or host 
 
 - `index.html`: the whole page, including styles, drawings and script
 - `photos/`: food photos, storefront photo and paper texture
+- `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`: browser and home screen icons
 
 ## Editing
 
@@ -21,6 +22,7 @@ Colors, type sizes, spacing, grid and line weights are set as variables at the t
 
 ## Before launch
 
+- Once the domain is set, add `og:url`, `og:image` and a canonical link in the `<head>` so shared links show a picture
 - Add the PDF menu link
 - Replace the sample guest portraits with real photos and names
 - Replace the two summarized Yelp comments with real quotes and reviewer names
