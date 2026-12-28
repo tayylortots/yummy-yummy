@@ -8,6 +8,7 @@ It is a static site with no build step. Open `index.html` in a browser, or host 
 
 - `index.html`: the whole page, including styles, drawings and script
 - `photos/`: food photos, storefront photo and paper texture
+- `fonts/`: Lora, Be Vietnam Pro and LXGW WenKai TC (SIL Open Font License). The Chinese font holds only the nine characters on the page, so new characters need a new file
 - `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`: browser and home screen icons
 
 ## Editing
