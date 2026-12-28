@@ -136,23 +136,30 @@ footer .row{gap:var(--sp-2) var(--sp-4)}footer .zh{font-size:var(--s-head);line-
 const MENU_PDF='';            // paste the PDF menu link
 // art: a food photo (photos/<art>.webp) inside a drawn bowl
 const DISHES=[
- {n:'Phở xe lửa',d:'The house combo: rare steak, flank, tendon, tripe and beef balls.',art:'pho-xe-lua'},
- {n:'Chả giò tôm',d:'Fried imperial rolls with shrimp, six to an order.',art:'cha-gio-tom'},
- {n:'Phở tái',d:'Beef noodle soup with rare steak.',art:'pho-tai'},
- {n:'Bún chả giò bì thịt nướng',d:'Imperial roll, shredded pork and charbroiled pork over vermicelli.',art:'bun-cha-gio'},
- {n:'Bún thịt nướng',d:'Charbroiled pork over vermicelli, with peanuts and onions.',art:'bun-thit-nuong'},
- {n:'Bún riêu',d:'Shrimp paste and tomato noodle soup.',art:'bun-rieu'},
+ {n:'Phở xe lửa',d:'The house combo: rare steak, flank, tendon, tripe and beef balls.',art:'pho-xe-lua',
+  alt:'Bowl of phở with rare beef, two beef balls, onion and scallions in clear broth'},
+ {n:'Chả giò tôm',d:'Fried imperial rolls with shrimp, six to an order.',art:'cha-gio-tom',
+  alt:'Fried shrimp rolls with vermicelli, lettuce, herbs and dark dipping sauce'},
+ {n:'Phở tái',d:'Beef noodle soup with rare steak.',art:'pho-tai',
+  alt:'Bowl of phở noodles in broth with a side plate of thinly sliced raw beef'},
+ {n:'Bún chả giò bì thịt nướng',d:'Imperial roll, shredded pork and charbroiled pork over vermicelli.',art:'bun-cha-gio',
+  alt:'Vermicelli topped with grilled pork, shredded pork, a cut imperial roll, peanuts and scallions'},
+ {n:'Bún thịt nướng',d:'Charbroiled pork over vermicelli, with peanuts and onions.',art:'bun-thit-nuong',
+  alt:'Vermicelli topped with charred grilled pork, peanuts and scallions, with a cup of dipping sauce'},
+ {n:'Bún riêu',d:'Shrimp paste and tomato noodle soup.',art:'bun-rieu',
+  alt:'Red tomato noodle soup with shrimp, fried tofu, pork sausage slices and tomato'},
 ];
 // photo: 'photos/guest-1.jpg' (portrait, about 800 x 1000, face near the middle)
-const GUESTS=Array.from({length:6},()=>({name:'Guest name',when:'Year and what they ordered',photo:''}));
+// alt: describe the photo, e.g. 'Jane Doe holding a bowl of phở at the counter'
+const GUESTS=Array.from({length:6},()=>({name:'Guest name',when:'Year and what they ordered',photo:'',alt:''}));
 /* ---- Page code ---- */
 {const b=document.getElementById('nb'),n=document.getElementById('nav'),set=o=>{n.classList.toggle('open',o);b.setAttribute('aria-expanded',o)};
 b.onclick=()=>set(!n.classList.contains('open'));n.onclick=e=>{if(e.target.closest('a'))set(false)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}});document.addEventListener('pointerdown',e=>{if(!e.target.closest('header'))set(false)})}
 const $=i=>document.getElementById(i),R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
-$('dl').innerHTML=DISHES.map(d=>`<li class="c4">${$('sk-'+d.art).innerHTML}<h3 lang="vi">${d.n}</h3><p>${d.d}</p></li>`).join('');
+$('dl').innerHTML=DISHES.map(d=>`<li class="c4">${$('sk-'+d.art).innerHTML.replace('aria-hidden="true"',`role="img" aria-label="${d.alt}"`)}<h3 lang="vi">${d.n}</h3><p>${d.d}</p></li>`).join('');
 /* Guest strip: drifts by itself; drag, swipe or arrow keys move it; hover, focus or Pause hold it */
-const card=(g,i)=>`<li><figure><div class="ph">${g.photo?`<img src="${g.photo}" alt="${g.name}">`:`<div class="man" aria-hidden="true">${$('sk-man-'+i%6).innerHTML}</div>`}<div class="over" aria-hidden="true">${$('sk-over-'+i%6).innerHTML}</div></div><figcaption><h3>${g.name}</h3>${g.when}</figcaption></figure></li>`;
+const card=(g,i)=>`<li><figure><div class="ph">${g.photo?`<img src="${g.photo}" alt="${g.alt||g.name}">`:`<div class="man" aria-hidden="true">${$('sk-man-'+i%6).innerHTML}</div>`}<div class="over" aria-hidden="true">${$('sk-over-'+i%6).innerHTML}</div></div><figcaption><h3>${g.name}</h3>${g.when}</figcaption></figure></li>`;
 const one=GUESTS.map(card).join(''),tr=$('track'),wall=$('wall');tr.innerHTML=one;
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)$('pp').hidden=true;
 else{
