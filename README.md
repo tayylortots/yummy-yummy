@@ -27,6 +27,5 @@ Colors, type sizes, spacing, grid and line weights are set as variables at the t
 - Once the domain is set, add `og:url`, `og:image` and a canonical link in the `<head>` so shared links show a picture
 - Add the PDF menu link
 - Replace the sample guest portraits with real photos and names, then set `SHOW_GUESTS` to `true`
-- Optional: replace the one labeled Yelp summary with a real quote
 - Confirm the dish names with the restaurant
 - Confirm permission to use the food photos, guest photos and Yelp quotes
