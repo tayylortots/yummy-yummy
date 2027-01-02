@@ -92,7 +92,7 @@ header nav{display:flex;gap:var(--sp-4)}header a{font:var(--strong);text-decorat
 .wall ul{padding-inline:var(--edge)}.wall li{scroll-snap-align:start}.wall li:nth-last-child(1 of :not([aria-hidden])){margin-right:0}}
 
 /* the newspaper: same grid, type and spacing; only the colours change */
-#press{--ink:#7c1518;--red:var(--ink);--brick:#560d10;background:url(photos/paper.webp) 0 0/900px #eae8e2;color:var(--ink)}
+#press{--ink:#7c1518;--red:var(--ink);--brick:#560d10;background:var(--paper,none) 0 0/900px #eae8e2;color:var(--ink)}
 .plate{text-align:center;padding:var(--sp-3) 0;border-block:var(--rule-heavy) solid}
 .dateline{padding:var(--sp-2) 0;gap:0 var(--sp-4);border-bottom:var(--rule) solid;margin-bottom:var(--sp-4)}
 .story{position:relative}.story+.story::before{content:"";position:absolute;inset:0 auto 0 calc(var(--gutter)/-2);border-left:var(--rule) solid}
@@ -183,7 +183,11 @@ const GUESTS=Array.from({length:6},()=>({name:'Guest name',when:'Year',photo:'',
 b.onclick=()=>set(!n.classList.contains('open'));n.onclick=e=>{if(e.target.closest('a'))set(false)};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}});document.addEventListener('pointerdown',e=>{if(!e.target.closest('header'))set(false)})}
 const $=i=>document.getElementById(i),R=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
-$('dl').innerHTML=DISHES.map(d=>`<li class="c4">${$('sk-'+d.art).innerHTML.replace('aria-hidden="true"',`role="img" aria-label="${d.alt}"`)}<h3 lang="vi">${d.n}</h3><p>${d.d}</p></li>`).join('');
+$('dl').innerHTML=DISHES.map(d=>`<li class="c4">${$('sk-'+d.art).innerHTML.replace('aria-hidden="true"',`role="img" aria-label="${d.alt}"`)}<h3 lang="vi">${d.n}</h3><p>${d.d}</p></li>`).join('').replaceAll(' href="photos',' data-href="photos');
+// dish photos and the paper texture load about one screen before they come into view
+{const load=e=>{e.querySelectorAll('[data-href]').forEach(i=>{i.setAttribute('href',i.dataset.href);i.removeAttribute('data-href')});if(e.id==='press')e.style.setProperty('--paper','url(photos/paper.webp)')},
+ els=[...$('dl').children,$('press')],io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){io.unobserve(x.target);load(x.target)}}),{rootMargin:'100% 0px'});
+els.forEach(e=>io.observe(e));addEventListener('beforeprint',()=>els.forEach(load))}
 /* Guest strip: drifts by itself; drag, swipe or arrow keys move it; hover, focus or Pause hold it */
 if(SHOW_GUESTS){$('guests').hidden=false;
 const card=(g,i)=>`<li><figure><div class="ph">${g.photo?`<img src="${g.photo}" width="800" height="1000" loading="lazy" decoding="async" alt="${g.alt||g.name}">`:`<div class="man" aria-hidden="true">${$('sk-man-'+i%6).innerHTML}</div>`}<div class="over" aria-hidden="true">${$('sk-over-'+i%6).innerHTML}</div></div><figcaption><h3>${g.name}</h3>${g.when}</figcaption></figure></li>`;
